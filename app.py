@@ -26,21 +26,26 @@ if "chat_history" not in st.session_state:
         AIMessage("How can I help you?")
     ]
 
-chat_history = st.session_state.chat_history
-user_query = st.chat_input("type your prompt here...")
 
-if user_query is not None and user_query != '':
-    chat_history.append(HumanMessage(user_query))
+if website_url is None or website_url == "":
+    st.info("Please enter a website URL")
 
-    response = get_response(user_query)
-    chat_history.append(AIMessage(response))
+else:
+    chat_history = st.session_state.chat_history
+    user_query = st.chat_input("type your prompt here...")
 
-for msg in chat_history:
-    if isinstance(msg, AIMessage):
-        with st.chat_message("ai"):
-            st.write(msg.content)
-    elif isinstance(msg, HumanMessage):
-        with st.chat_message("human"):
-            st.write(msg.content)
+    if user_query is not None and user_query != '':
+        chat_history.append(HumanMessage(user_query))
+
+        response = get_response(user_query)
+        chat_history.append(AIMessage(response))
+
+    for msg in chat_history:
+        if isinstance(msg, AIMessage):
+            with st.chat_message("ai"):
+                st.write(msg.content)
+        elif isinstance(msg, HumanMessage):
+            with st.chat_message("human"):
+                st.write(msg.content)
 
 
